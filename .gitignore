@@ -1,0 +1,29 @@
+# Visual Studio cache
+.vs/
+*.VC.db
+*.opendb
+*.sdf
+*.cache
+*.ipch
+
+# Build dirs
+Debug/
+Release/
+x64/
+x86/
+
+# C++ build artifacts
+*.obj
+*.exe
+*.pdb
+*.lib
+*.dll
+*.exp
+*.log
+
+# Crow & ASIO no-ignore needed, but ignore auto-generated
+*.tlog
+*.pch
+# VS user-specific files (不要上传)
+*.vcxproj.user
+*.user
