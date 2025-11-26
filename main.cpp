@@ -1,4 +1,4 @@
-#define ASIO_STANDALONE  //yong独立版 Asio
+#define ASIO_STANDALONE  //
 #include <crow.h>
 #include <sqlite3.h>
 #include <string>
@@ -8,14 +8,14 @@
 sqlite3* db = nullptr;
 
 void init_database() {
-    int rc = sqlite3_open("users.db", &db); //返回值不是0就都错
+    int rc = sqlite3_open("users.db", &db); //
     if (rc != SQLITE_OK) {
-        std::cerr << "无法打开数据库: " << sqlite3_errmsg(db) << std::endl;
+        std::cerr << "Can't open database: " << sqlite3_errmsg(db) << std::endl;
         std::exit(1);
     }
 
     const char* sql =
-		"CREATE TABLE IF NOT EXISTS users ("   //创建表i
+		"CREATE TABLE IF NOT EXISTS users ("   //create chart
 		"name TEXT PRIMARY KEY," //username
         "password TEXT NOT NULL,"//password
         "info TEXT NOT NULL"//info
@@ -24,20 +24,19 @@ void init_database() {
     char* errMsg = nullptr;
     rc = sqlite3_exec(db, sql, nullptr, nullptr, &errMsg);//
     if (rc != SQLITE_OK) {
-        std::cerr << "创建表失败: " << errMsg << std::endl;
-		sqlite3_free(errMsg);//必须释放
+        std::cerr << "create chart failed: " << errMsg << std::endl;
+		sqlite3_free(errMsg);//must
         std::exit(1);
     }
-
-    std::cout << "[+]["<<Function::GetTimeHMSS()<<"]数据库初始化完成。" << std::endl;
+    std::cout << "[+][" << Function::GetTimeHMSS() << "]Database initialized!" << std::endl;
 }
 bool save_user(const std::string& name,const std::string& password,const std::string& info) 
 {
-    const char* sql = "INSERT INTO users (name, password, info) VALUES (?, ?, ?);"; //sql插入
+    const char* sql = "INSERT INTO users (name, password, info) VALUES (?, ?, ?);"; //sql insert
     sqlite3_stmt* stmt = nullptr;//
     int rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);
     if (rc != SQLITE_OK) {
-        std::cerr << "预处理插入语句失败: " << sqlite3_errmsg(db) << std::endl;
+        std::cerr << "preprocess insert command failed: " << sqlite3_errmsg(db) << std::endl;
         return false;
     }
     
@@ -48,7 +47,7 @@ bool save_user(const std::string& name,const std::string& password,const std::st
     rc = sqlite3_step(stmt);
     bool ok = (rc == SQLITE_DONE);
     if (!ok) {
-        std::cerr << "插入用户失败: " << sqlite3_errmsg(db) << std::endl;
+        std::cerr << "insert user failed: " << sqlite3_errmsg(db) << std::endl;
     }
     sqlite3_finalize(stmt);
     return ok;
@@ -59,7 +58,7 @@ std::string check_user(const std::string& name,const std::string& password)
     sqlite3_stmt* stmt = nullptr;
     int rc = sqlite3_prepare_v2(db, sql, -1, &stmt, nullptr);
     if (rc != SQLITE_OK) {
-        std::cerr << "预处理查询语句失败: " << sqlite3_errmsg(db) << std::endl;
+        std::cerr << "preprocess query command failed: " << sqlite3_errmsg(db) << std::endl;
         return "failed";
     }
 
@@ -83,7 +82,7 @@ std::string check_user(const std::string& name,const std::string& password)
         }
     }
     else {
-        // 没查到行 或 其他情况
+        
         sqlite3_finalize(stmt);
         return "failed";
     }
@@ -93,7 +92,7 @@ int main() {
     init_database();
     crow::SimpleApp app;
     //hello GET
-    CROW_ROUTE(app, "/hello").methods("GET"_method) //这个方法可默认(GET
+    CROW_ROUTE(app, "/hello").methods("GET"_method) // init GET
         ([]() {
         return "hello";
             });
@@ -104,7 +103,7 @@ int main() {
         if (!body) {
             return crow::response(400, "failed");
         }
-        //解析下json
+        //transform json
         std::string name = body["name"].s();
         std::string password = body["password"].s();
         std::string info = body["info"].s();

@@ -1,11 +1,11 @@
 #include "Functions.h"
 std::string Function::GetTimeHMSS()
 {
-	// 获取当前系统时间点
+	// get current time
 	auto now = std::chrono::system_clock::now();
 	std::time_t t = std::chrono::system_clock::to_time_t(now);
 
-	// localtime_s 安全版本
+	// localtime_s saft
 	std::tm localTm{};
 	localtime_s(&localTm, &t);
 

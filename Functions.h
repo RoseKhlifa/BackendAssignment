@@ -6,4 +6,5 @@
 namespace Function {
 	std::string GetTimeHMSS();
 	bool printSlogan();
+	//sdasda
 }
