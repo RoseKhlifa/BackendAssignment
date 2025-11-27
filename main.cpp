@@ -4,6 +4,9 @@
 #include <string>
 #include <iostream>
 #include "Functions.h"
+#include "Windows.h"
+
+
 
 sqlite3* db = nullptr;
 
@@ -89,6 +92,7 @@ std::string check_user(const std::string& name,const std::string& password)
 }
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
     init_database();
     crow::SimpleApp app;
     //hello GET
